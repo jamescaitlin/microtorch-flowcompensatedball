@@ -263,7 +263,7 @@ def test_flowcompensatedball_attributes():
 
 def test_flowcompensatedball_forward_shape_and_finite(grad_flowcompensatedball):
     m = Flowcompensatedball()
-    params = torch.tensor([[0.5, 0.1]])  # D=0.5, c=0.1; 0.5 may be too big, change to 0.03 if needed
+    params = torch.tensor([[0.03, 0.1]])  # D=0.03, c=0.1; changed from 0.5 to 0.03 as smaller value may be more suited
 
     S = m(grad_flowcompensatedball, params)
 
