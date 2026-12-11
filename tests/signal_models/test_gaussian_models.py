@@ -154,7 +154,7 @@ def test_zeppelin_isotropic_limit_matches_ball(grad_zeppelin):
     params_ball = torch.tensor([[Dpar]])
 
     S_zepp = zepp(grad_zeppelin, params_zepp)
-    S_ball = ball((bvalues=grad_zeppelin.bvalues), params_ball)
+    S_ball = ball(DummyGrad(bvalues=grad_zeppelin.bvalues), params_ball)
 
     assert torch.allclose(S_zepp, S_ball, rtol=1e-4, atol=1e-6)
 
@@ -197,7 +197,7 @@ def test_ballt2_reduces_to_ball_when_t2_large(grad_ballt2):
     params_ball = torch.tensor([[D]])
     params_ballt2 = torch.tensor([[D, 1e6]])  # T2 -> large means negligible T2 decay
 
-    S_ball = ball((bvalues=grad_ballt2.bvalues), params_ball)
+    S_ball = ball(DummyGrad(bvalues=grad_ballt2.bvalues), params_ball)
     S_ballt2 = ballt2(grad_ballt2, params_ballt2)
 
     assert torch.allclose(S_ball, S_ballt2, rtol=1e-4, atol=1e-6)
@@ -240,7 +240,7 @@ def test_tensor_isotropic_limit_matches_ball(grad_zeppelin):
     params_ball = torch.tensor([[Dpar]])
 
     S_tensor = tensor(grad_zeppelin, params_tensor)
-    S_ball = ball((bvalues=grad_zeppelin.bvalues), params_ball)
+    S_ball = ball(DummyGrad(bvalues=grad_zeppelin.bvalues), params_ball)
 
     assert torch.allclose(S_tensor, S_ball, rtol=1e-4, atol=1e-6)
 
