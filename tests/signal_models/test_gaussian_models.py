@@ -168,7 +168,7 @@ def test_zeppelin_isotropic_limit_matches_ball(grad_zeppelin):
 def grad_ballt2():
     bvalues = torch.tensor([0.0, 0.5, 1.0, 2.0])
     TE = torch.tensor([30.0, 30.0, 60.0, 60.0])
-    return (bvalues=bvalues, TE=TE)
+    return DummyGrad(bvalues=bvalues, TE=TE)
 
 
 def test_ballt2_attributes():
