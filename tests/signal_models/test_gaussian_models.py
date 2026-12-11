@@ -244,7 +244,7 @@ def test_tensor_isotropic_limit_matches_ball(grad_zeppelin):
 
 
 # -----------------------
-# FlowCompensatedBall
+# Flowcompensatedball
 # -----------------------
 
 
@@ -282,8 +282,8 @@ def test_flowcompensatedball_reduces_to_ball_when_c_zero(grad_flowcompensatedbal
     params_ball = torch.tensor([[D]])
     params_flowcompensated = torch.tensor([[D, 0.0]])
 
-    S_ball = ball(grad_flowcompensatedball, params_ball)
-    S_flowcompensated = flowcompensatedball(
+    S_ball = Ball(grad_flowcompensatedball, params_ball)
+    S_flowcompensated = Flowcompensatedball(
         grad_flowcompensatedball, params_flowcompensated
     )
 
