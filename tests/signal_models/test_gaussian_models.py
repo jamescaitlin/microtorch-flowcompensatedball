@@ -11,7 +11,7 @@ from microtorch.signal_models.gaussian_models import (
 )  # adjust import path if needed
 
 
-class:
+class DummyGrad:
     def __init__(self, bvalues, bvecs=None, TE=None, v_d=None, flowcompensated=None):
         self.bvalues = bvalues
         self.bvecs = bvecs
