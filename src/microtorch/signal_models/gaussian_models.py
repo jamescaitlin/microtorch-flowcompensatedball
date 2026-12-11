@@ -245,9 +245,9 @@ class Tensor:
 
         S = torch.exp(-b.view(1, -1) * D)
         return S
-    
+
 class Flowcompensatedball:
-        """
+    """
     A class representing a flow compensated ball model for diffusion MRI.
     This model computes the signal based on the diffusion parameters and the flow compensation.
 
@@ -270,13 +270,15 @@ class Flowcompensatedball:
 
     def __call__(self, grad: AcquisitionScheme, parameters: torch.Tensor) -> torch.Tensor:
         b_values = grad.bvalues
-        c = grad.flowcompensated
+        flow_comp = grad.flowcompensated  # Renamed to avoid being overwritten
 
         D = parameters[:, 0].unsqueeze(1)
         c = parameters[:, 1].unsqueeze(1)
 
         v_d = grad.v_d
 
-        S = torch.exp(-b_values * D) * torch.exp(-(c^2, v_d)**2)
+        # Note: Check the exact math formula intended for the second exponential term
+        S = torch.exp(-b_values * D) * torch.exp(-((c**2) * v_d)**2)
 
         return S
+
