@@ -16,6 +16,8 @@ class DummyGrad:
         self.bvalues = bvalues
         self.bvecs = bvecs
         self.TE = TE
+        self.v_d = v_d
+        self.flowcompensated = flowcompensated
 
 
 @pytest.fixture
@@ -282,8 +284,8 @@ def test_flowcompensatedball_reduces_to_ball_when_c_zero(grad_flowcompensatedbal
     params_ball = torch.tensor([[D]])
     params_flowcompensated = torch.tensor([[D, 0.0]])
 
-    S_ball = Ball(grad_flowcompensatedball, params_ball)
-    S_flowcompensated = Flowcompensatedball(
+    S_ball = ball(grad_flowcompensatedball, params_ball)
+    S_flowcompensated = flowcompensatedball(
         grad_flowcompensatedball, params_flowcompensated
     )
 
