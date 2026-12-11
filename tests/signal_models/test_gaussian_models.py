@@ -24,7 +24,7 @@ class DummyGrad:
 def grad_ball():
     # 4 measurements
     bvalues = torch.tensor([0.0, 0.5, 1.0, 2.0])
-    return (bvalues=bvalues)
+    return DummyGrad(bvalues=bvalues)
 
 
 @pytest.fixture
@@ -38,7 +38,7 @@ def grad_zeppelin():
             [0.0, 0.0, 1.0],  # z
         ]
     )
-    return (bvalues=bvalues, bvecs=bvecs)
+    return DummyGrad(bvalues=bvalues, bvecs=bvecs)
 
 
 # -----------------------
@@ -254,7 +254,7 @@ def test_tensor_isotropic_limit_matches_ball(grad_zeppelin):
 def grad_flowcompensatedball():
     bvalues = torch.tensor([0.0, 0.5, 1.0, 2.0])
     v_d = torch.tensor([0.0, 0.1, 0.2, 0.3])
-    return (bvalues=bvalues, v_d=v_d)
+    return DummyGrad(bvalues=bvalues, v_d=v_d)
 
 
 def test_flowcompensatedball_attributes():
